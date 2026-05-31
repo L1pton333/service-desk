@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Создать заявку — IT Service Desk{% endblock %}
+
+{% block content %}
+<div class="page">
+    <div style="margin-bottom: 40px;">
+        <h1 style="font-size: 40px; font-weight: 600; letter-spacing: -0.5px; margin-bottom: 8px;">Создать заявку</h1>
+        <p style="color: #86868b;">Заполните форму для создания новой заявки</p>
+    </div>
+
+    <div style="background: #1d1d1f; padding: 32px; max-width: 700px;">
+        <form method="POST">
+            <div style="margin-bottom: 24px;">
+                <label style="display: block; color: #6e6e73; font-size: 11px; margin-bottom: 8px; text-transform: uppercase;">Название заявки</label>
+                <input type="text" name="title" required style="width: 100%; background: #0a0a0c; border: 1px solid #2d2d2f; padding: 12px 16px; color: #f5f5f7; font-size: 14px; font-family: 'Inter', monospace;">
+            </div>
+
+            <div style="margin-bottom: 24px;">
+                <label style="display: block; color: #6e6e73; font-size: 11px; margin-bottom: 8px; text-transform: uppercase;">Описание проблемы</label>
+                <textarea name="description" required rows="5" style="width: 100%; background: #0a0a0c; border: 1px solid #2d2d2f; padding: 12px 16px; color: #f5f5f7; font-size: 14px; font-family: 'Inter', monospace; resize: vertical;"></textarea>
+            </div>
+
+            <div style="margin-bottom: 24px;">
+                <label style="display: block; color: #6e6e73; font-size: 11px; margin-bottom: 8px; text-transform: uppercase;">Заявитель (отдел / ФИО)</label>
+                <input type="text" name="client_name" required style="width: 100%; background: #0a0a0c; border: 1px solid #2d2d2f; padding: 12px 16px; color: #f5f5f7; font-size: 14px; font-family: 'Inter', monospace;">
+            </div>
+
+            <div style="margin-bottom: 32px;">
+                <label style="display: block; color: #6e6e73; font-size: 11px; margin-bottom: 8px; text-transform: uppercase;">Приоритет</label>
+                <select name="priority" style="width: 100%; background: #0a0a0c; border: 1px solid #2d2d2f; padding: 12px 16px; color: #f5f5f7; font-size: 13px; font-family: monospace;">
+                    <option value="Низкий">LOW</option>
+                    <option value="Средний" selected>MEDIUM</option>
+                    <option value="Высокий">HIGH</option>
+                </select>
+            </div>
+
+            <div style="display: flex; gap: 12px;">
+                <button type="submit" style="background: #0a84ff; border: none; padding: 10px 24px; color: white; font-size: 13px; font-weight: 500; cursor: pointer;">CREATE</button>
+                <a href="/tickets" style="background: transparent; border: 1px solid #2d2d2f; padding: 10px 24px; color: #f5f5f7; text-decoration: none; font-size: 13px;">CANCEL</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

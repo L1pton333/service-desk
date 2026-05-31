@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Все заявки — IT Service Desk{% endblock %}
+
+{% block content %}
+<div class="page">
+    <div style="margin-bottom: 40px;">
+        <h1 style="font-size: 40px; font-weight: 600; letter-spacing: -0.5px; margin-bottom: 8px;">Все заявки</h1>
+        <p style="color: #86868b;">Всего {{ tickets|length }} заявок в системе</p>
+    </div>
+    
+    <div style="background: #1d1d1f; overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+            <thead>
+                <tr style="border-bottom: 1px solid #2d2d2f;">
+                    <th style="text-align: left; padding: 16px 16px; color: #6e6e73; font-weight: 500; font-size: 12px;">ID</th>
+                    <th style="text-align: left; padding: 16px 16px; color: #6e6e73; font-weight: 500; font-size: 12px;">НАЗВАНИЕ</th>
+                    <th style="text-align: left; padding: 16px 16px; color: #6e6e73; font-weight: 500; font-size: 12px;">ЗАЯВИТЕЛЬ</th>
+                    <th style="text-align: left; padding: 16px 16px; color: #6e6e73; font-weight: 500; font-size: 12px;">ПРИОРИТЕТ</th>
+                    <th style="text-align: left; padding: 16px 16px; color: #6e6e73; font-weight: 500; font-size: 12px;">СТАТУС</th>
+                    <th style="text-align: left; padding: 16px 16px; color: #6e6e73; font-weight: 500; font-size: 12px;">ДАТА</th>
+                    <th style="text-align: left; padding: 16px 16px; color: #6e6e73; font-weight: 500; font-size: 12px;"></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for ticket in tickets %}
+                <tr style="border-bottom: 1px solid #2d2d2f;">
+                    <td style="padding: 14px 16px; font-family: monospace; font-size: 13px;">{{ ticket.id }}</td>
+                    <td style="padding: 14px 16px; font-weight: 500;">{{ ticket.title[:55] }}{% if ticket.title|length > 55 %}...{% endif %}</td>
+                    <td style="padding: 14px 16px; color: #86868b;">{{ ticket.client_name }}</td>
+                    <td style="padding: 14px 16px;">
+                        {% if ticket.priority == 'Высокий' %}
+                            <span style="color: #ff453a;">HIGH</span>
+                        {% elif ticket.priority == 'Средний' %}
+                            <span style="color: #ff9f0a;">MEDIUM</span>
+                        {% else %}
+                            <span style="color: #30d158;">LOW</span>
+                        {% endif %}
+                    </td>
+                    <td style="padding: 14px 16px;">
+                        {% if ticket.status == 'Новая' %}
+                            <span style="color: #ff9f0a;">OPEN</span>
+                        {% elif ticket.status == 'В работе' %}
+                            <span style="color: #0a84ff;">IN PROGRESS</span>
+                        {% else %}
+                            <span style="color: #30d158;">CLOSED</span>
+                        {% endif %}
+                    </td>
+                    <td style="padding: 14px 16px; color: #6e6e73; font-family: monospace; font-size: 12px;">{{ ticket.created_date[:10] }}</td>
+                    <td style="padding: 14px 16px;">
+                        <a href="/ticket/{{ ticket.id }}" style="color: #0a84ff; text-decoration: none; font-size: 13px;">→</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

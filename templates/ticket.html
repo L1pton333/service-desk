@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}Заявка #{{ ticket.id }} — IT Service Desk{% endblock %}
+
+{% block content %}
+<div class="page">
+    <a href="/tickets" style="color: #0a84ff; text-decoration: none; font-size: 14px; margin-bottom: 24px; display: inline-block;">← ВСЕ ЗАЯВКИ</a>
+
+    <div style="background: #1d1d1f; padding: 32px; margin-bottom: 24px;">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; margin-bottom: 28px; padding-bottom: 20px; border-bottom: 1px solid #2d2d2f;">
+            <div>
+                <div style="color: #6e6e73; font-size: 12px; margin-bottom: 8px; font-family: monospace;">ЗАЯВКА #{{ ticket.id }}</div>
+                <h1 style="font-size: 28px; font-weight: 500; letter-spacing: -0.3px;">{{ ticket.title }}</h1>
+            </div>
+            <div>
+                {% if ticket.status == 'Новая' %}
+                    <span style="color: #ff9f0a; font-size: 13px; font-weight: 500;">STATUS: OPEN</span>
+                {% elif ticket.status == 'В работе' %}
+                    <span style="color: #0a84ff; font-size: 13px; font-weight: 500;">STATUS: IN PROGRESS</span>
+                {% else %}
+                    <span style="color: #30d158; font-size: 13px; font-weight: 500;">STATUS: CLOSED</span>
+                {% endif %}
+            </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 32px;">
+            <div>
+                <div style="color: #6e6e73; font-size: 11px; margin-bottom: 6px; text-transform: uppercase;">ЗАЯВИТЕЛЬ</div>
+                <div style="font-size: 14px;">{{ ticket.client_name }}</div>
+            </div>
+            <div>
+                <div style="color: #6e6e73; font-size: 11px; margin-bottom: 6px; text-transform: uppercase;">ПРИОРИТЕТ</div>
+                <div style="font-size: 14px;">
+                    {% if ticket.priority == 'Высокий' %}
+                        <span style="color: #ff453a;">HIGH</span>
+                    {% elif ticket.priority == 'Средний' %}
+                        <span style="color: #ff9f0a;">MEDIUM</span>
+                    {% else %}
+                        <span style="color: #30d158;">LOW</span>
+                    {% endif %}
+                </div>
+            </div>
+            <div>
+                <div style="color: #6e6e73; font-size: 11px; margin-bottom: 6px; text-transform: uppercase;">СОЗДАНА</div>
+                <div style="font-size: 13px; font-family: monospace;">{{ ticket.created_date[:16] }}</div>
+            </div>
+            <div>
+                <div style="color: #6e6e73; font-size: 11px; margin-bottom: 6px; text-transform: uppercase;">ОБНОВЛЕНА</div>
+                <div style="font-size: 13px; font-family: monospace;">{{ ticket.updated_date[:16] if ticket.updated_date else '—' }}</div>
+            </div>
+        </div>
+
+        <div>
+            <div style="color: #6e6e73; font-size: 11px; margin-bottom: 12px; text-transform: uppercase;">ОПИСАНИЕ</div>
+            <div style="background: #0a0a0c; padding: 20px; line-height: 1.5; font-size: 14px; border-left: 3px solid #0a84ff;">
+                {{ ticket.description }}
+            </div>
+        </div>
+    </div>
+
+    <div style="background: #1d1d1f; padding: 32px;">
+        <h2 style="font-size: 16px; font-weight: 500; margin-bottom: 20px; letter-spacing: 0.5px;">УПРАВЛЕНИЕ</h2>
+
+        <form method="POST" action="/update_status/{{ ticket.id }}" style="margin-bottom: 24px;">
+            <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+                <select name="status" style="background: #0a0a0c; border: 1px solid #2d2d2f; padding: 8px 16px; color: #f5f5f7; font-size: 13px; font-family: monospace;">
+                    <option value="Новая" {% if ticket.status == 'Новая' %}selected{% endif %}>OPEN</option>
+                    <option value="В работе" {% if ticket.status == 'В работе' %}selected{% endif %}>IN PROGRESS</option>
+                    <option value="Закрыта" {% if ticket.status == 'Закрыта' %}selected{% endif %}>CLOSED</option>
+                </select>
+                <button type="submit" style="background: #0a84ff; border: none; padding: 8px 20px; color: white; font-size: 13px; font-weight: 500; cursor: pointer;">UPDATE</button>
+            </div>
+        </form>
+
+        <form method="POST" action="/delete_ticket/{{ ticket.id }}" onsubmit="return confirm('DELETE TICKET?')">
+            <button type="submit" style="background: transparent; border: 1px solid #ff453a; padding: 8px 20px; color: #ff453a; font-size: 13px; cursor: pointer; font-family: monospace;">DELETE</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
